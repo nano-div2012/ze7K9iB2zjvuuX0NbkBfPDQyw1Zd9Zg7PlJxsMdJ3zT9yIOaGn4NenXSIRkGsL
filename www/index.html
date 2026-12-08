@@ -1,11 +1,727 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
-    <meta http-equiv="Refresh" content="0; url='https://example.com/'" />
-    <script>window.location.replace("https://example.com/");</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AMZ APK BUILDER</title>
+
+<style>
+*{box-sizing:border-box}
+:root{
+ --blue:#1685ff;
+ --cyan:#00d9ff;
+ --purple:#7555ff;
+ --bg:#050b18;
+ --panel:#101c32;
+ --text:#f5f8ff;
+ --muted:#9eb2d1;
+}
+body{
+ margin:0;
+ color:var(--text);
+ font-family:Arial,sans-serif;
+ background:
+ radial-gradient(ellipse at 15% 5%,#123e78 0%,transparent 35%),
+ radial-gradient(ellipse at 90% 35%,#26175d 0%,transparent 35%),
+ linear-gradient(145deg,#050b18,#091426 55%,#080c1b);
+ min-height:100vh;
+}
+button,input,textarea,select{font:inherit}
+header{
+ padding:27px 18px;
+ text-align:center;
+ background:linear-gradient(145deg,#1269d9,#152c60 55%,#25145a);
+ border-bottom:1px solid #55aaff55;
+ border-radius:0 0 30px 30px;
+ box-shadow:0 12px 35px #006aff55,inset 0 -4px 15px #ffffff18;
+ position:relative;
+ overflow:hidden;
+}
+header:before{
+ content:"";
+ position:absolute;
+ width:230px;height:230px;
+ background:#48bfff25;
+ border-radius:50%;
+ top:-140px;right:-50px;
+ filter:blur(8px);
+}
+.logo{
+ width:70px;height:70px;
+ display:grid;place-items:center;
+ margin:0 auto 12px;
+ font-size:35px;
+ border-radius:22px;
+ background:linear-gradient(145deg,#50c7ff,#0751d6 55%,#171d78);
+ box-shadow:0 8px 0 #062b72,0 14px 25px #0008,inset 0 3px 8px #ffffff88;
+ transform:perspective(300px) rotateX(8deg);
+}
+header h1{
+ margin:0;font-size:25px;
+ letter-spacing:1px;
+ text-shadow:0 3px 12px #00aaff99;
+}
+header p{font-size:11px;color:#d4eaff;letter-spacing:2px}
+header small{color:#b9d7ff}
+
+nav{
+ display:flex;gap:9px;
+ padding:15px 12px;
+ overflow-x:auto;
+ scrollbar-width:none;
+}
+nav button{
+ flex:1;min-width:100px;
+ padding:13px 10px;
+ font-size:12px;
+}
+
+button{
+ border:1px solid #ffffff20;
+ border-radius:13px;
+ padding:14px;
+ color:white;
+ font-weight:bold;
+ background:linear-gradient(145deg,#258fff,#0750c9);
+ box-shadow:0 5px 0 #06377d,0 9px 18px #0008,inset 0 1px 3px #ffffff70;
+ cursor:pointer;
+ transition:.18s;
+}
+button:active{
+ transform:translateY(4px);
+ box-shadow:0 1px 0 #06377d,0 3px 8px #0008;
+}
+button.secondary{
+ background:linear-gradient(145deg,#795cff,#39219b);
+ box-shadow:0 5px 0 #21116c,0 9px 18px #0008;
+}
+button.dark{
+ background:linear-gradient(145deg,#263c5d,#111d33);
+ box-shadow:0 5px 0 #080f1c,0 9px 18px #0008;
+}
+button.green{
+ background:linear-gradient(145deg,#12c995,#08775d);
+ box-shadow:0 5px 0 #034c3b,0 9px 18px #0008;
+}
+button.red{
+ background:linear-gradient(145deg,#ed5571,#a21e42);
+ box-shadow:0 5px 0 #68132c,0 9px 18px #0008;
+}
+
+.container{padding:4px 12px 25px}
+.page{display:none;animation:appear .3s ease}
+.page.active{display:block}
+@keyframes appear{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.card{
+ background:linear-gradient(145deg,#172944,#0c172a 75%);
+ border:1px solid #70aaff25;
+ border-radius:20px;
+ padding:17px;
+ margin:12px 0;
+ box-shadow:
+ 0 8px 0 #030916,
+ 0 13px 25px #0008,
+ inset 0 1px 1px #ffffff20;
+ position:relative;
+ overflow:hidden;
+}
+.card:after{
+ content:"";
+ position:absolute;
+ top:0;left:12%;
+ width:75%;height:1px;
+ background:linear-gradient(90deg,transparent,#ffffff55,transparent);
+}
+.card h2{font-size:17px;margin:0 0 13px}
+.card p{line-height:1.5}
+.muted{color:var(--muted);font-size:12px}
+.tag{
+ display:inline-block;
+ background:#1685ff22;
+ color:#75caff;
+ padding:6px 10px;
+ border:1px solid #1685ff55;
+ border-radius:20px;
+ font-size:10px;
+ margin-bottom:10px;
+}
+input,textarea,select{
+ width:100%;
+ padding:14px;
+ margin:7px 0 12px;
+ border:1px solid #46658c77;
+ border-radius:12px;
+ background:linear-gradient(145deg,#071326,#12233d);
+ color:white;
+ outline:none;
+ box-shadow:inset 0 3px 8px #0008,0 1px 0 #ffffff12;
+}
+input:focus,textarea:focus,select:focus{
+ border-color:#27aaff;
+ box-shadow:0 0 0 3px #1685ff22,inset 0 3px 8px #0008;
+}
+textarea{
+ min-height:135px;
+ resize:vertical;
+ line-height:1.5;
+}
+label{font-size:13px;color:#c9dcf5}
+.row{display:flex;gap:9px;flex-wrap:wrap}
+.row button{flex:1;min-width:90px}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+}
+.stat{
+ padding:14px;
+ border-radius:15px;
+ background:linear-gradient(145deg,#1b3b65,#101a30);
+ border:1px solid #63aaff35;
+ box-shadow:0 5px 0 #080f20,0 9px 15px #0006,inset 0 1px 4px #ffffff20;
+}
+.stat b{display:block;font-size:19px;color:#63c9ff;margin-bottom:5px}
+.stat span{font-size:11px;color:#a9c1df}
+.checks{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:9px;
+}
+.checks label{
+ display:flex;
+ align-items:center;
+ gap:7px;
+ background:linear-gradient(145deg,#203858,#101c31);
+ border:1px solid #5279a333;
+ border-radius:11px;
+ padding:11px;
+ font-size:12px;
+}
+.checks input{width:auto;margin:0;accent-color:#1685ff}
+#code{
+ min-height:340px;
+ font-family:monospace;
+ font-size:12px;
+ white-space:pre;
+}
+#preview{
+ width:100%;
+ height:430px;
+ border:2px solid #365b91;
+ border-radius:15px;
+ background:white;
+}
+#status,#buildstatus{
+ font-size:12px;
+ color:#70d4ff;
+ overflow-wrap:anywhere;
+}
+.action{
+ width:100%;
+ margin-top:8px;
+}
+.feature{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ margin:10px 0;
+ padding:12px;
+ border-radius:13px;
+ background:linear-gradient(145deg,#192d4b,#0d192c);
+ border:1px solid #ffffff12;
+}
+.feature-icon{
+ width:43px;height:43px;
+ display:grid;place-items:center;
+ flex-shrink:0;
+ font-size:21px;
+ border-radius:13px;
+ background:linear-gradient(145deg,#258fff,#282b91);
+ box-shadow:0 4px 0 #101c4b,0 6px 12px #0007;
+}
+.feature b{font-size:13px}
+.feature small{display:block;color:#9bb5d7;margin-top:4px}
+footer{
+ text-align:center;
+ padding:25px 10px;
+ color:#7892b9;
+ font-size:11px;
+}
+@media(min-width:650px){
+ .container{max-width:700px;margin:auto}
+ nav{max-width:700px;margin:auto}
+ .stats{grid-template-columns:repeat(4,1fr)}
+}
+</style>
 </head>
-<body style="margin:0;padding:0;background-color:#ffffff;display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;">
-    Redirecting...
+
+<body>
+
+<header>
+ <div class="logo">⚡</div>
+ <h1>AMZ APK BUILDER</h1>
+ <p>AI APP GENERATOR • ANDROID BUILDER</p>
+ <small>DEVELOPER AMZ × RAPZ × DINZZ</small>
+</header>
+
+<nav>
+ <button onclick="tab('home')">🏠 HOME</button>
+ <button onclick="tab('ai')">🤖 AI BUILDER</button>
+ <button onclick="tab('build')">📦 WEB2APK</button>
+ <button onclick="tab('editor')">💻 EDITOR</button>
+ <button onclick="tab('setting')">⚙️ SETTING</button>
+</nav>
+
+<div class="container">
+
+<!-- HOME -->
+<section id="home" class="page active">
+ <div class="card">
+  <span class="tag">SYSTEM ONLINE</span>
+  <h2>⚡ SELAMAT DATANG DI AMZ</h2>
+  <p class="muted">Buat aplikasi Android sendiri dengan bantuan AI. Masukkan ide aplikasi dan biarkan AI membuat kode HTML-nya.</p>
+  <div class="stats">
+   <div class="stat"><b>AI</b><span>App Generator</span></div>
+   <div class="stat"><b>3</b><span>AI Provider</span></div>
+   <div class="stat"><b>HTML</b><span>Code Editor</span></div>
+   <div class="stat"><b>APK</b><span>Project Builder</span></div>
+  </div>
+  <button class="action" onclick="tab('ai')">🚀 MULAI MEMBUAT APLIKASI</button>
+ </div>
+
+ <div class="card">
+  <h2>🧊 FITUR AMZ APK BUILDER</h2>
+  <div class="feature">
+   <div class="feature-icon">🤖</div>
+   <div><b>AI APP GENERATOR</b><small>Buat aplikasi otomatis dari perintah.</small></div>
+  </div>
+  <div class="feature">
+   <div class="feature-icon">📦</div>
+   <div><b>AMZ WEB2APK</b><small>Atur nama, ikon, orientasi, dan izin proyek.</small></div>
+  </div>
+  <div class="feature">
+   <div class="feature-icon">💻</div>
+   <div><b>CODE EDITOR</b><small>Edit dan lihat hasil aplikasi.</small></div>
+  </div>
+  <div class="feature">
+   <div class="feature-icon">🌐</div>
+   <div><b>WEB2APK CADANGAN</b><small>Layanan Web2APK eksternal.</small></div>
+  </div>
+ </div>
+</section>
+
+<!-- AI BUILDER -->
+<section id="ai" class="page">
+ <div class="card">
+  <span class="tag">AI GENERATOR</span>
+  <h2>🤖 BUAT APLIKASI OTOMATIS</h2>
+  <p class="muted">Ketik nama atau deskripsi aplikasi. AI akan membuat isi aplikasi berdasarkan permintaanmu.</p>
+
+  <label>PILIH AI PROVIDER</label>
+  <select id="provider">
+   <option value="gemini">Gemini 3.5 Flash-Lite</option>
+   <option value="openai">ChatGPT</option>
+   <option value="grok">Grok AI</option>
+  </select>
+
+  <label>DESKRIPSI APLIKASI</label>
+  <textarea id="prompt" placeholder="Contoh: Buat APK HD FOTO dengan fitur AI HD, filter, crop, edit manual, dan download ke galeri..."></textarea>
+
+  <button class="action" onclick="generate()">✨ GENERATE APLIKASI</button>
+  <p id="status">Menunggu perintah...</p>
+ </div>
+
+ <div class="card">
+  <h2>📱 HASIL GENERATOR</h2>
+  <input id="appname" placeholder="Nama aplikasi">
+  <div class="row">
+   <button onclick="tab('editor')">BUKA EDITOR</button>
+   <button class="secondary" onclick="downloadHTML()">UNDUH HTML</button>
+  </div>
+ </div>
+</section>
+
+<!-- WEB2APK -->
+<section id="build" class="page">
+ <div class="card">
+  <span class="tag">AMZ ANDROID PROJECT</span>
+  <h2>📦 AMZ WEB2APK BUILDER</h2>
+  <p class="muted">Atur identitas dan izin aplikasi sebelum menyiapkan proyek APK.</p>
+
+  <label>NAMA APLIKASI</label>
+  <input id="buildname" placeholder="Nama aplikasi" value="AMZ APP">
+
+  <label>PACKAGE NAME</label>
+  <input id="package" placeholder="com.amz.app" value="com.amz.app">
+
+  <label>IKON APLIKASI</label>
+  <input type="file" id="icon" accept="image/*">
+
+  <label>ORIENTASI LAYAR</label>
+  <select id="orientation">
+   <option value="portrait">Potret</option>
+   <option value="landscape">Lanskap</option>
+   <option value="unspecified">Otomatis</option>
+  </select>
+
+  <h2>🔐 IZIN APLIKASI</h2>
+  <div class="checks">
+   <label><input type="checkbox" value="INTERNET" checked> Internet</label>
+   <label><input type="checkbox" value="CAMERA"> Kamera</label>
+   <label><input type="checkbox" value="RECORD_AUDIO"> Mikrofon</label>
+   <label><input type="checkbox" value="ACCESS_FINE_LOCATION"> Lokasi</label>
+   <label><input type="checkbox" value="READ_MEDIA_IMAGES"> Foto</label>
+   <label><input type="checkbox" value="READ_MEDIA_VIDEO"> Video</label>
+   <label><input type="checkbox" value="POST_NOTIFICATIONS"> Notifikasi</label>
+  </div>
+
+  <button class="action green" onclick="prepareBuild()">⚡ SIAPKAN PROYEK APK</button>
+  <p id="buildstatus"></p>
+ </div>
+
+ <div class="card">
+  <span class="tag">BACKUP SERVICE</span>
+  <h2>🌐 WEB2APK CADANGAN</h2>
+  <p class="muted">Gunakan website eksternal jika layanan internal belum tersedia.</p>
+  <button class="action secondary" onclick="openFallback()">BUKA WEB2APK CADANGAN</button>
+ </div>
+</section>
+
+<!-- EDITOR -->
+<section id="editor" class="page">
+ <div class="card">
+  <span class="tag">HTML CODE EDITOR</span>
+  <h2>💻 EDIT KODE APLIKASI</h2>
+  <textarea id="code" spellcheck="false" placeholder="Kode HTML hasil AI akan muncul di sini..."></textarea>
+  <div class="row">
+   <button onclick="preview()">👁️ PREVIEW</button>
+   <button class="secondary" onclick="copyCode()">📋 SALIN</button>
+   <button class="green" onclick="downloadHTML()">⬇️ UNDUH HTML</button>
+  </div>
+ </div>
+
+ <div class="card">
+  <h2>📱 PREVIEW APLIKASI</h2>
+  <iframe id="preview" sandbox="allow-scripts allow-forms allow-modals"></iframe>
+ </div>
+</section>
+
+<!-- SETTING -->
+<section id="setting" class="page">
+ <div class="card">
+  <span class="tag">AI CONFIGURATION</span>
+  <h2>⚙️ PENGATURAN API KEY</h2>
+
+  <label>GEMINI API KEY</label>
+  <input id="geminikey" type="password" placeholder="Masukkan Gemini API Key">
+
+  <label>OPENAI API KEY</label>
+  <input id="openaikey" type="password" placeholder="Masukkan OpenAI API Key">
+
+  <label>GROK API KEY</label>
+  <input id="grokkey" type="password" placeholder="Masukkan Grok API Key">
+
+  <button class="action green" onclick="saveKeys()">💾 SIMPAN API KEY</button>
+  <p class="muted">Key disimpan di browser perangkat ini. Jangan membagikan API key pribadi.</p>
+ </div>
+
+ <div class="card">
+  <h2>🔑 DAPATKAN API KEY</h2>
+  <button class="action" onclick="link('https://aistudio.google.com/apikey')">GEMINI API KEY ↗</button>
+  <button class="action secondary" onclick="link('https://platform.openai.com/api-keys')">OPENAI API KEY ↗</button>
+  <button class="action dark" onclick="link('https://console.x.ai/')">GROK API KEY ↗</button>
+ </div>
+
+ <div class="card">
+  <h2>👑 ABOUT AMZ</h2>
+  <p>AMZ APK BUILDER</p>
+  <p class="muted">Developer Utama: AMZ<br>Developer Kedua: RAPZ<br>Developer Ketiga: DINZZ</p>
+  <span class="tag">VERSION 2.0</span>
+ </div>
+</section>
+
+</div>
+
+<footer>AMZ APK BUILDER © 2026<br>POWERED BY AMZ × RAPZ × DINZZ</footer>
+
+<script>
+const WEB2APK="https://web2apk-cid-nyr-dev.vercel.app/web2apk-site/";
+
+function tab(id){
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function link(url){window.open(url,'_blank')}
+function openFallback(){link(WEB2APK)}
+
+function saveKeys(){
+ localStorage.setItem('geminikey',document.getElementById('geminikey').value);
+ localStorage.setItem('openaikey',document.getElementById('openaikey').value);
+ localStorage.setItem('grokkey',document.getElementById('grokkey').value);
+ alert('API Key tersimpan di perangkat.');
+}
+
+function loadKeys(){
+ ['geminikey','openaikey','grokkey'].forEach(id=>{
+  document.getElementById(id).value=localStorage.getItem(id)||'';
+ });
+}
+loadKeys();
+
+function getKey(){
+ const p=document.getElementById('provider').value;
+ const ids={gemini:'geminikey',openai:'openaikey',grok:'grokkey'};
+ return document.getElementById(ids[p]).value||localStorage.getItem(ids[p])||'';
+}
+
+/* MEMBACA OUTPUT AI */
+
+function extractAIText(data){
+ if(typeof data.output_text==='string'&&data.output_text.trim()){
+  return data.output_text;
+ }
+
+ let found=[];
+
+ function walk(obj){
+  if(!obj)return;
+  if(Array.isArray(obj)){
+   obj.forEach(walk);
+   return;
+  }
+  if(typeof obj!=='object')return;
+
+  if(typeof obj.text==='string'&&obj.text.trim()){
+   found.push(obj.text);
+  }
+
+  Object.keys(obj).forEach(k=>{
+   if(k!=='text'&&typeof obj[k]==='object')walk(obj[k]);
+  });
+ }
+
+ if(data.steps)walk(data.steps);
+ if(!found.length&&data.outputs)walk(data.outputs);
+ if(!found.length&&data.content)walk(data.content);
+
+ if(!found.length&&data.choices?.[0]?.message?.content){
+  const c=data.choices[0].message.content;
+  return typeof c==='string'?c:c.map(x=>x.text||'').join('\n');
+ }
+
+ return [...new Set(found)].join('\n');
+}
+
+function cleanHTML(raw){
+ let result=raw.trim()
+ .replace(/```html/gi,'')
+ .replace(/```xml/gi,'')
+ .replace(/```/g,'')
+ .trim();
+
+ const low=result.toLowerCase();
+ let start=low.indexOf('<!doctype');
+ if(start===-1)start=low.indexOf('<html');
+ if(start!==-1)result=result.slice(start);
+
+ const end=result.toLowerCase().lastIndexOf('</html>');
+ if(end!==-1)result=result.slice(0,end+7);
+
+ if(!result.toLowerCase().includes('<html')||
+ !result.toLowerCase().includes('</html>')){
+  throw new Error('HTML belum lengkap. Coba buat ulang dengan deskripsi lebih singkat.');
+ }
+ return result;
+}
+
+/* GENERATOR AI */
+
+async function generate(){
+ const prompt=document.getElementById('prompt').value.trim();
+ const provider=document.getElementById('provider').value;
+ const key=getKey();
+ const status=document.getElementById('status');
+
+ if(!prompt)return alert('Masukkan deskripsi aplikasi.');
+ if(!key){
+  alert('Masukkan API Key terlebih dahulu.');
+  tab('setting');
+  return;
+ }
+
+ status.textContent='⏳ AI sedang membuat aplikasi...';
+
+ const instruction=`
+Kamu adalah developer aplikasi profesional.
+Buat aplikasi HTML lengkap berdasarkan permintaan berikut:
+${prompt}
+
+ATURAN:
+- Buat aplikasi sesuai permintaan, bukan template kosong.
+- Nama aplikasi mengikuti permintaan.
+- Buat fitur yang relevan dan berfungsi.
+- Desain modern, responsif, dan menarik.
+- Gunakan HTML CSS JavaScript dalam satu file.
+- Semua tombol harus memiliki fungsi.
+- Jangan membuat fitur palsu.
+- Awali kode dengan <!DOCTYPE html>.
+- Akhiri dengan </html>.
+- Jangan menulis penjelasan di luar kode.
+- Kembalikan kode HTML lengkap.
+`;
+
+ try{
+  let raw='';
+
+  if(provider==='gemini'){
+   const response=await fetch(
+    'https://generativelanguage.googleapis.com/v1beta/interactions',
+    {
+     method:'POST',
+     headers:{
+      'Content-Type':'application/json',
+      'x-goog-api-key':key
+     },
+     body:JSON.stringify({
+      model:'gemini-3.5-flash-lite',
+      input:instruction
+     })
+    }
+   );
+
+   const data=await response.json();
+   if(!response.ok)throw new Error(data.error?.message||'Gemini API Error');
+   raw=extractAIText(data);
+  }
+
+  else{
+   const endpoint=provider==='openai'
+    ?'https://api.openai.com/v1/chat/completions'
+    :'https://api.x.ai/v1/chat/completions';
+
+   const model=provider==='openai'?'gpt-4.1-mini':'grok-3-mini';
+
+   const response=await fetch(endpoint,{
+    method:'POST',
+    headers:{
+     'Content-Type':'application/json',
+     'Authorization':'Bearer '+key
+    },
+    body:JSON.stringify({
+     model:model,
+     messages:[{role:'user',content:instruction}],
+     temperature:0.4
+    })
+   });
+
+   const data=await response.json();
+   if(!response.ok)throw new Error(data.error?.message||'AI API Error');
+   raw=extractAIText(data);
+  }
+
+  if(!raw)throw new Error('AI tidak mengirimkan teks hasil.');
+
+  const result=cleanHTML(raw);
+
+  document.getElementById('code').value=result;
+
+  const name=prompt.split('\n')[0].replace(/^Buat\s*/i,'').slice(0,40);
+  document.getElementById('appname').value=name;
+  document.getElementById('buildname').value=name;
+
+  status.textContent='✅ Aplikasi berhasil dibuat!';
+  tab('editor');
+  preview();
+
+ }catch(e){
+  status.textContent='❌ '+e.message;
+ }
+}
+
+/* PREVIEW */
+
+function preview(){
+ const code=document.getElementById('code').value;
+ if(!code)return alert('Belum ada kode HTML.');
+ document.getElementById('preview').srcdoc=code;
+}
+
+/* COPY */
+
+function copyCode(){
+ const code=document.getElementById('code').value;
+ if(!code)return alert('Belum ada kode.');
+ navigator.clipboard.writeText(code)
+ .then(()=>alert('Kode berhasil disalin!'))
+ .catch(()=>alert('Gagal menyalin kode.'));
+}
+
+/* DOWNLOAD */
+
+function downloadHTML(){
+ const code=document.getElementById('code').value;
+ if(!code)return alert('Belum ada kode HTML.');
+
+ const blob=new Blob([code],{type:'text/html'});
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download=(document.getElementById('appname').value||'AMZ-APP')+'.html';
+ a.click();
+ URL.revokeObjectURL(a.href);
+}
+
+/* APK PROJECT CONFIG */
+
+async function prepareBuild(){
+ const name=document.getElementById('buildname').value.trim();
+ const pkg=document.getElementById('package').value.trim();
+ const code=document.getElementById('code').value;
+
+ if(!name||!pkg)return alert('Isi nama aplikasi dan package name.');
+ if(!/^[a-zA-Z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)+$/.test(pkg)){
+  return alert('Package name tidak valid.');
+ }
+ if(!code)return alert('Buat atau masukkan kode HTML dahulu.');
+
+ const permissions=[...document.querySelectorAll('.checks input:checked')].map(x=>x.value);
+
+ let iconData='';
+ const file=document.getElementById('icon').files[0];
+
+ if(file){
+  iconData=await new Promise((resolve,reject)=>{
+   const reader=new FileReader();
+   reader.onload=()=>resolve(reader.result);
+   reader.onerror=reject;
+   reader.readAsDataURL(file);
+  });
+ }
+
+ const config={
+  name,
+  packageName:pkg,
+  orientation:document.getElementById('orientation').value,
+  permissions,
+  icon:iconData,
+  html:code
+ };
+
+ const blob=new Blob([JSON.stringify(config,null,2)],{type:'application/json'});
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download='AMZ-APK-PROJECT.json';
+ a.click();
+ URL.revokeObjectURL(a.href);
+
+ document.getElementById('buildstatus').textContent=
+ '✅ Konfigurasi proyek berhasil diunduh. Backend Android Gradle diperlukan untuk mengompilasi APK instalasi.';
+}
+</script>
+
 </body>
 </html>
